@@ -22,6 +22,8 @@ def test_funcs():
         (2.0001, 1e-3, 3),  # Just above an element.
         (1.9999, 1e-3, 3),  # Just below an element.
         (1.2, 0.5, 1),  # Leftmost of several values within tolerance.
+        (1.0, 1e-20, 1),  # Subtracting the tolerance rounds back to x.
+        (1.0000000000000002, 2.3e-16, 1),  # Rounded lower bound is within tolerance.
     ],
 )
 def test_index_atol(x, atol, expected):

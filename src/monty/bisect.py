@@ -32,8 +32,8 @@ def index(a: list[float], x: float, atol: float | None = None) -> int:
         if i != len(a) and a[i] == x:
             return i
         raise ValueError
-    # Skip values <= x - atol, which can never satisfy the strict tolerance.
-    i = bs.bisect_right(a, x - atol)
+    # Compare differences directly: x - atol may round up to a valid match.
+    i = bs.bisect_right(a, -atol, key=lambda value: value - x)
     if i != len(a) and abs(a[i] - x) < atol:
         return i
     raise ValueError
